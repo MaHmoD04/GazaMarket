@@ -1,0 +1,55 @@
+<?php
+
+return [
+    'array' => 'اختر قيمة صحيحة في :attribute.',
+    'boolean' => 'قيمة :attribute غير صحيحة.',
+    'confirmed' => 'تأكيد :attribute غير مطابق.',
+    'current_password' => 'كلمة السر الحالية غير صحيحة.',
+    'email' => 'اكتب بريدًا إلكترونيًا صحيحًا.',
+    'exists' => ':attribute غير موجود.',
+    'image' => ':attribute يجب أن تكون صورة.',
+    'in' => 'قيمة :attribute غير صحيحة.',
+    'integer' => ':attribute يجب أن يكون رقمًا صحيحًا.',
+    'max' => [
+        'array' => ':attribute: الحد الأقصى :max.',
+        'file' => 'حجم :attribute يجب ألا يزيد عن :max كيلوبايت.',
+        'numeric' => ':attribute يجب ألا يزيد عن :max.',
+        'string' => ':attribute يجب ألا يزيد عن :max حرفًا.',
+    ],
+    'mimes' => ':attribute يجب أن تكون من نوع: :values.',
+    'min' => [
+        'array' => ':attribute: اختر :min على الأقل.',
+        'file' => 'حجم :attribute يجب ألا يقل عن :min كيلوبايت.',
+        'numeric' => ':attribute يجب ألا يقل عن :min.',
+        'string' => ':attribute يجب ألا يقل عن :min أحرف.',
+    ],
+    'numeric' => ':attribute يجب أن يكون رقمًا.',
+    'regex' => 'صيغة :attribute غير صحيحة.',
+    'required' => ':attribute مطلوب.',
+    'required_if' => ':attribute مطلوب.',
+    'string' => ':attribute يجب أن يكون نصًا.',
+    'unique' => ':attribute مستخدم من قبل.',
+    'uploaded' => 'تعذر رفع :attribute، ربما حجم الملف كبير.',
+
+    'custom' => [
+        'username' => ['regex' => 'اسم المستخدم: أحرف إنجليزية وأرقام ونقطة وشرطة سفلية فقط.'],
+        'phone' => ['regex' => 'اكتب رقم جوال من 10 أرقام يبدأ بـ 05.'],
+        'contact_phone' => ['regex' => 'اكتب رقم جوال من 10 أرقام يبدأ بـ 05.'],
+        'ads_phone' => ['regex' => 'اكتب رقم جوال من 10 أرقام يبدأ بـ 05.'],
+        'link' => ['regex' => 'اكتب رابطًا يبدأ بـ https:// أو رقم هاتف.'],
+        'permissions' => ['required' => 'اختر صلاحية واحدة على الأقل.'],
+        'areas' => ['required' => 'اختر منطقة عمل واحدة على الأقل.'],
+        'delivery_provider_id' => ['required' => 'اختر ديليفري من القائمة.'],
+    ],
+
+    'attributes' => [
+        'name' => 'الاسم', 'username' => 'اسم المستخدم', 'login' => 'اسم المستخدم أو البريد', 'email' => 'البريد الإلكتروني',
+        'phone' => 'رقم الجوال', 'password' => 'كلمة السر', 'current_password' => 'كلمة السر الحالية',
+        'title' => 'العنوان', 'description' => 'الوصف', 'category_id' => 'الفئة', 'condition' => 'الحالة', 'price' => 'السعر',
+        'sale_type' => 'نوع البيع', 'location' => 'المكان', 'city' => 'المدينة', 'contact_phone' => 'رقم التواصل',
+        'images' => 'صور المنتج', 'images.*' => 'الصورة', 'image' => 'الصورة', 'min_increment' => 'أقل زيادة', 'auction_days' => 'مدة المزاد',
+        'amount' => 'مبلغ المزايدة', 'rejection_reason' => 'سبب الرفض', 'placement' => 'مكان الإعلان', 'link' => 'الرابط',
+        'ads_phone' => 'رقم الإعلانات', 'permissions' => 'الصلاحيات', 'vehicle_type' => 'وسيلة التوصيل', 'areas' => 'مناطق العمل',
+        'delivery_price' => 'سعر التوصيل', 'address' => 'العنوان', 'note' => 'الملاحظة', 'estimated_days' => 'عدد الأيام', 'notes' => 'الملاحظات',
+    ],
+];
