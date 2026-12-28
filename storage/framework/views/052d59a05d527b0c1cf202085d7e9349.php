@@ -11,7 +11,7 @@
         <aside class="relative overflow-hidden bg-brand text-white">
             <div class="stitch absolute inset-0 opacity-20"></div>
             <div class="relative flex h-full flex-col justify-between gap-10 p-6 sm:p-10 lg:sticky lg:top-0 lg:h-screen lg:p-14">
-                <a href="<?php echo e(route('login')); ?>" class="flex w-fit items-center gap-3 text-2xl font-extrabold"><span class="flex h-11 w-11 items-center justify-center rounded-lg bg-white text-brand"><?php if (isset($component)) { $__componentOriginalce262628e3a8d44dc38fd1f3965181bc = $component; } ?>
+                <a href="<?php echo e(route('home')); ?>" class="flex w-fit items-center gap-3 text-2xl font-extrabold"><span class="flex h-11 w-11 items-center justify-center rounded-lg bg-white text-brand"><?php if (isset($component)) { $__componentOriginalce262628e3a8d44dc38fd1f3965181bc = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.icon','data' => ['name' => 'bag','class' => 'h-6 w-6']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('icon'); ?>
@@ -33,7 +33,7 @@
 <?php endif; ?></span>سوق غزة</a>
                 <div class="hidden max-w-md lg:block">
                     <p class="text-4xl font-extrabold leading-snug">بيع واشترِ من أهل بلدك</p>
-                    <ul class="mt-8 space-y-4 text-lg">
+                    <ul class="stagger mt-8 space-y-4 text-lg">
                         <li class="flex items-center gap-3"><?php if (isset($component)) { $__componentOriginalce262628e3a8d44dc38fd1f3965181bc = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.icon','data' => ['name' => 'bag']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -73,7 +73,7 @@
 <?php if (isset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc)): ?>
 <?php $component = $__componentOriginalce262628e3a8d44dc38fd1f3965181bc; ?>
 <?php unset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
-<?php endif; ?>مزادات تتابع سعرها لحظة بلحظة</li>
+<?php endif; ?>مزادات بعدّاد وقت للمزايدة</li>
                         <li class="flex items-center gap-3"><?php if (isset($component)) { $__componentOriginalce262628e3a8d44dc38fd1f3965181bc = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.icon','data' => ['name' => 'truck']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -96,13 +96,33 @@
 <?php endif; ?>ديليفري تختاره أنت حسب السعر والمنطقة</li>
                     </ul>
                 </div>
-                <p class="hidden text-sm text-white/80 lg:block">الموقع لأصحاب الحسابات فقط</p>
+                <a href="<?php echo e(route('home')); ?>" class="w-fit text-sm font-bold text-white underline underline-offset-4">تصفّح المنتجات دون حساب</a>
             </div>
         </aside>
         <main class="flex items-start justify-center px-4 py-8 sm:px-8 lg:items-center lg:py-12">
-            <div class="w-full <?php echo e($width ?? 'max-w-md'); ?>"><?php echo e($slot); ?></div>
+            <div class="enter w-full <?php echo e($width ?? 'max-w-md'); ?>"><?php echo e($slot); ?></div>
         </main>
     </div>
+    <?php if (isset($component)) { $__componentOriginal5168fdb0c14fd91c6598264bc4be63f2 = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginal5168fdb0c14fd91c6598264bc4be63f2 = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.flash','data' => []] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('flash'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes([]); ?>
+<?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginal5168fdb0c14fd91c6598264bc4be63f2)): ?>
+<?php $attributes = $__attributesOriginal5168fdb0c14fd91c6598264bc4be63f2; ?>
+<?php unset($__attributesOriginal5168fdb0c14fd91c6598264bc4be63f2); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal5168fdb0c14fd91c6598264bc4be63f2)): ?>
+<?php $component = $__componentOriginal5168fdb0c14fd91c6598264bc4be63f2; ?>
+<?php unset($__componentOriginal5168fdb0c14fd91c6598264bc4be63f2); ?>
+<?php endif; ?>
 </body>
 </html>
-<?php /**PATH C:\Users\TOP\Downloads\souq-gaza\souq-gaza\resources\views/layouts/guest.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\TOP\Downloads\gazamarket-update\resources\views/layouts/guest.blade.php ENDPATH**/ ?>

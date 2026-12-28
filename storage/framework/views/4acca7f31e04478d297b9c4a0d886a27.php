@@ -13,6 +13,27 @@
 
     <?php if(session('status')): ?><div role="status" class="mt-5 rounded-xl border border-brand-line bg-brand-soft px-4 py-3 font-bold text-brand"><?php echo e(session('status')); ?></div><?php endif; ?>
 
+    <?php if (isset($component)) { $__componentOriginal5c54a6d4d676c1c26a467c6a9c275c37 = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginal5c54a6d4d676c1c26a467c6a9c275c37 = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.google-button','data' => []] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('google-button'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes([]); ?>
+<?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginal5c54a6d4d676c1c26a467c6a9c275c37)): ?>
+<?php $attributes = $__attributesOriginal5c54a6d4d676c1c26a467c6a9c275c37; ?>
+<?php unset($__attributesOriginal5c54a6d4d676c1c26a467c6a9c275c37); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal5c54a6d4d676c1c26a467c6a9c275c37)): ?>
+<?php $component = $__componentOriginal5c54a6d4d676c1c26a467c6a9c275c37; ?>
+<?php unset($__componentOriginal5c54a6d4d676c1c26a467c6a9c275c37); ?>
+<?php endif; ?>
+
     <form method="POST" action="<?php echo e(route('login')); ?>" class="mt-6 space-y-5">
         <?php echo csrf_field(); ?>
         <?php if (isset($component)) { $__componentOriginalae4c123bc9806121d87d234de2f27a3b = $component; } ?>
@@ -116,4 +137,4 @@
 <?php $component = $__componentOriginal69dc84650370d1d4dc1b42d016d7226b; ?>
 <?php unset($__componentOriginal69dc84650370d1d4dc1b42d016d7226b); ?>
 <?php endif; ?>
-<?php /**PATH C:\Users\TOP\Downloads\souq-gaza\souq-gaza\resources\views/auth/login.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\TOP\Downloads\gazamarket-update\resources\views/auth/login.blade.php ENDPATH**/ ?>

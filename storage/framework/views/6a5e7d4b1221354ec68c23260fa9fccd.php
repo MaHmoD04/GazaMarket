@@ -35,6 +35,7 @@ unset($__defined_vars, $__key, $__value); ?>
         ['admin.products.index', 'كل المنتجات', true, 0],
         ['admin.providers.index', 'عمال الديليفري', $me->hasPermission('delivery'), $me->hasPermission('delivery') ? \App\Models\DeliveryProvider::awaitingReview()->count() : 0],
         ['admin.ads.index', 'الإعلانات', $me->hasPermission('ads'), 0],
+        ['admin.users.index', 'المستخدمون', $me->isOwner(), 0],
         ['admin.admins.index', 'فريق الأدمن', $me->isOwner(), 0],
     ], fn ($link) => $link[2]);
 ?>
@@ -55,26 +56,6 @@ unset($__defined_vars, $__key, $__value); ?>
             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
         </nav>
         <div class="min-w-0">
-            <?php if (isset($component)) { $__componentOriginal5168fdb0c14fd91c6598264bc4be63f2 = $component; } ?>
-<?php if (isset($attributes)) { $__attributesOriginal5168fdb0c14fd91c6598264bc4be63f2 = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.flash','data' => []] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
-<?php $component->withName('flash'); ?>
-<?php if ($component->shouldRender()): ?>
-<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
-<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
-<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
-<?php endif; ?>
-<?php $component->withAttributes([]); ?>
-<?php echo $__env->renderComponent(); ?>
-<?php endif; ?>
-<?php if (isset($__attributesOriginal5168fdb0c14fd91c6598264bc4be63f2)): ?>
-<?php $attributes = $__attributesOriginal5168fdb0c14fd91c6598264bc4be63f2; ?>
-<?php unset($__attributesOriginal5168fdb0c14fd91c6598264bc4be63f2); ?>
-<?php endif; ?>
-<?php if (isset($__componentOriginal5168fdb0c14fd91c6598264bc4be63f2)): ?>
-<?php $component = $__componentOriginal5168fdb0c14fd91c6598264bc4be63f2; ?>
-<?php unset($__componentOriginal5168fdb0c14fd91c6598264bc4be63f2); ?>
-<?php endif; ?>
             <?php if (isset($component)) { $__componentOriginal8b54caccbdedc8030792c13949386bbd = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal8b54caccbdedc8030792c13949386bbd = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.page-title','data' => ['title' => $title,'text' => $text]] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -109,4 +90,4 @@ unset($__defined_vars, $__key, $__value); ?>
 <?php $component = $__componentOriginal9ac128a9029c0e4701924bd2d73d7f54; ?>
 <?php unset($__componentOriginal9ac128a9029c0e4701924bd2d73d7f54); ?>
 <?php endif; ?>
-<?php /**PATH C:\Users\TOP\Downloads\souq-gaza\souq-gaza\resources\views/components/admin.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\TOP\Downloads\gazamarket-update\resources\views/components/admin.blade.php ENDPATH**/ ?>

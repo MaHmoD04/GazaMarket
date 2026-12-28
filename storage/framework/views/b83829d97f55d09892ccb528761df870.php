@@ -106,4 +106,4 @@ unset($__defined_vars, $__key, $__value); ?>
         </div>
     <?php endif; ?>
 </a>
-<?php /**PATH C:\Users\TOP\Downloads\souq-gaza\souq-gaza\resources\views/components/product-card.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\TOP\Downloads\gazamarket-update\resources\views/components/product-card.blade.php ENDPATH**/ ?>

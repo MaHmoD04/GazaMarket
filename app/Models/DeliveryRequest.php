@@ -42,6 +42,14 @@ class DeliveryRequest extends Model
     /** تغيير الحالة فقط إذا كانت ما زالت كما نتوقع، حتى لا يتعارض طلبان في اللحظة نفسها */
     public function moveTo(string $status, string $from): bool
     {
-        return static::whereKey($this->id)->where('status', $from)->update(['status' => $status]) === 1;
+        $done = static::whereKey($this->id)->where('status', $from)->update(['status' => $status]) === 1;
+
+        if ($done) {
+            // الإلغاء من المشتري فيُبلَّغ الديليفري، وباقي الحالات يُبلَّغ بها المشتري
+            $to = $status === 'cancelled' ? $this->deliveryProvider?->user : $this->buyer;
+            $to?->notify(new \App\Notifications\MarketAlert("طلب توصيل «{$this->product_title}»: ".self::STATUSES[$status]));
+        }
+
+        return $done;
     }
 }

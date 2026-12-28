@@ -24,6 +24,11 @@ Route::middleware('auth')->group(function () {
     // يدخل الزائر من هنا ليعود إلى المنتج بعد تسجيل الدخول
     Route::get('/products/{product:slug}/join', fn (\App\Models\Product $product) => redirect()->route('products.show', $product))->name('products.join');
 
+    Route::get('/notifications/poll', fn (\Illuminate\Http\Request $request) => [
+        'count' => $request->user()->unreadNotifications()->count(),
+        'message' => $request->user()->unreadNotifications()->first()?->data['message'],
+    ])->name('notifications.poll');
+
     // الإشعارات: فتح الصفحة يعلّمها مقروءة
     Route::get('/notifications', function (\Illuminate\Http\Request $request) {
         $items = $request->user()->notifications()->paginate(20);
@@ -92,6 +97,15 @@ Route::middleware('auth')->group(function () {
         });
 
         Route::middleware('perm:owner')->group(function () {
+            Route::get('/users', function (\Illuminate\Http\Request $request) {
+                $q = trim($request->string('q'));
+                $users = \App\Models\User::where('role', '!=', 'admin')
+                    ->when($q !== '', fn ($query) => $query->where(fn ($w) => $w->where('name', 'like', "%{$q}%")
+                        ->orWhere('email', 'like', "%{$q}%")->orWhere('username', 'like', "%{$q}%")))
+                    ->latest('id')->paginate(20)->withQueryString();
+
+                return view('admin.users', compact('users', 'q'));
+            })->name('users.index');
             Route::get('/admins', [AdminUserController::class, 'index'])->name('admins.index');
             Route::post('/admins', [AdminUserController::class, 'store'])->name('admins.store');
             Route::post('/admins/promote', [AdminUserController::class, 'promote'])->name('admins.promote');

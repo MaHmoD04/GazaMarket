@@ -1,6 +1,7 @@
 <x-app-layout title="الإشعارات">
     <div class="wrap max-w-3xl py-6 sm:py-8">
         <x-page-title title="الإشعارات" />
+        <button type="button" data-mute class="btn mb-4"></button>
         @if ($items->isEmpty())
             <div class="empty">لا توجد إشعارات بعد.</div>
         @else

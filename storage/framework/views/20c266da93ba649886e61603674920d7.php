@@ -45,4 +45,4 @@ unset($__defined_vars, $__key, $__value); ?>
     <?php if($hint): ?><p class="hint"><?php echo e($hint); ?></p><?php endif; ?>
     <?php $__currentLoopData = $failed->get($name); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><p class="error"><?php echo e($message); ?></p><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 </div>
-<?php /**PATH C:\Users\TOP\Downloads\souq-gaza\souq-gaza\resources\views/components/field.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\TOP\Downloads\gazamarket-update\resources\views/components/field.blade.php ENDPATH**/ ?>

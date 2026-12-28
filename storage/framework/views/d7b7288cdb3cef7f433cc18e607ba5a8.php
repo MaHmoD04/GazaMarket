@@ -51,4 +51,4 @@ unset($__defined_vars, $__key, $__value); ?>
 <?php unset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
 <?php endif; ?></span>
 <?php endif; ?>
-<?php /**PATH C:\Users\TOP\Downloads\souq-gaza\souq-gaza\resources\views/components/product-image.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\TOP\Downloads\gazamarket-update\resources\views/components/product-image.blade.php ENDPATH**/ ?>

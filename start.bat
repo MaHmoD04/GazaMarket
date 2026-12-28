@@ -23,6 +23,7 @@ echo MySQL is not running on port %DBPORT%. Open WAMP, wait for the green icon, 
 goto end
 
 :ready
+"%PHP%" artisan view:clear
 "%PHP%" artisan migrate --force || goto fail
 "%PHP%" artisan db:seed --force || goto fail
 if exist storage\first-run "%PHP%" artisan market:demo && del storage\first-run

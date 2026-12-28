@@ -1,26 +1,28 @@
 <?php
     $me = auth()->user();
-    $id = $me->id;
-    $delivery = $me->isDelivery();
+    $id = $me?->id;
+    $delivery = (bool) $me?->isDelivery();
     $newJobs = $delivery ? ($me->deliveryProvider?->requests()->where('provider_seen', false)->count() ?? 0) : 0;
-    $newOffers = $delivery ? 0 : \App\Models\DeliveryOffer::whereHas('product', fn ($q) => $q->where('user_id', $id))->where('seller_seen', false)->where('status', 'pending')->count();
-    $newBids = $delivery ? 0 : \App\Models\Bid::whereHas('auction.product', fn ($q) => $q->where('user_id', $id))->where('seller_seen', false)->count();
+    $newOffers = (! $me || $delivery) ? 0 : \App\Models\DeliveryOffer::whereHas('product', fn ($q) => $q->where('user_id', $id))->where('seller_seen', false)->where('status', 'pending')->count();
+    $newBids = (! $me || $delivery) ? 0 : \App\Models\Bid::whereHas('auction.product', fn ($q) => $q->where('user_id', $id))->where('seller_seen', false)->count();
     $main = [['home', 'الرئيسية', 0], ['products.index', 'المنتجات', 0], ['auctions.index', 'المزادات', 0]];
     if ($delivery) {
         $main[] = ['delivery.jobs', 'طلبات التوصيل', $newJobs];
         $main[] = ['delivery.my', 'عروضي', 0];
     }
-    if ($me->isAdmin()) {
+    if ($me?->isAdmin()) {
         $main[] = ['admin.dashboard', 'لوحة الأدمن', 0];
     }
-    $account = $delivery ? [] : [
+    $account = (! $me || $delivery) ? [] : [
         ['products.my', 'منتجاتي', 0],
         ['auctions.my-bids', 'مزايداتي', 0],
         ['auctions.seller-bids', 'المزايدات على منتجاتي', $newBids],
         ['delivery.requests', 'طلبات التوصيل', 0],
         ['delivery.seller-offers', 'عروض التوصيل على منتجاتي', $newOffers],
     ];
-    $account[] = ['profile.edit', 'الملف الشخصي', 0];
+    if ($me) {
+        $account[] = ['profile.edit', 'الملف الشخصي', 0];
+    }
 ?>
 
 <?php $adsPhone = \App\Models\Setting::adsPhone(); ?>
@@ -98,6 +100,28 @@
 <?php unset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
 <?php endif; ?>أضف منتجًا</a>
             <?php endif; ?>
+            <?php if(auth()->guard()->check()): ?> <?php $unread = $me->unreadNotifications()->count(); ?><a href="<?php echo e(route('notifications')); ?>" class="nav-item relative" aria-label="الإشعارات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4l2-1zM10 21h4"/></svg><?php if($unread): ?><span class="count"><?php echo e($unread); ?></span><?php endif; ?></a><?php endif; ?>
+            <?php if(auth()->guard()->guest()): ?><a href="<?php echo e(route('login')); ?>" class="nav-item hidden border border-white/25 sm:flex"><?php if (isset($component)) { $__componentOriginalce262628e3a8d44dc38fd1f3965181bc = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.icon','data' => ['name' => 'user','class' => 'h-4 w-4']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('icon'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes(['name' => 'user','class' => 'h-4 w-4']); ?>
+<?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginalce262628e3a8d44dc38fd1f3965181bc)): ?>
+<?php $attributes = $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc; ?>
+<?php unset($__attributesOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc)): ?>
+<?php $component = $__componentOriginalce262628e3a8d44dc38fd1f3965181bc; ?>
+<?php unset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
+<?php endif; ?>دخول</a><?php endif; ?>
+            <?php if(auth()->guard()->check()): ?>
             <div class="hidden lg:block">
                 <?php if (isset($component)) { $__componentOriginaldf8083d4a852c446488d8d384bbc7cbe = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginaldf8083d4a852c446488d8d384bbc7cbe = $attributes; } ?>
@@ -185,6 +209,7 @@
 <?php unset($__componentOriginaldf8083d4a852c446488d8d384bbc7cbe); ?>
 <?php endif; ?>
             </div>
+            <?php endif; ?>
             <button type="button" @click="open = !open" :aria-expanded="open" aria-label="القائمة" class="relative rounded-lg p-2 hover:bg-white/10 lg:hidden"><?php if (isset($component)) { $__componentOriginalce262628e3a8d44dc38fd1f3965181bc = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.icon','data' => ['name' => 'menu','class' => 'h-6 w-6']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -211,8 +236,8 @@
         <?php $__currentLoopData = [...$main, ...$account]; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as [$route, $label, $count]): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
             <a href="<?php echo e(route($route)); ?>" class="nav-item" <?php if(request()->routeIs($route)): ?> aria-current="page" <?php endif; ?>><?php echo e($label); ?> <?php if($count): ?><span class="count"><?php echo e($count); ?></span><?php endif; ?></a>
         <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-        <form method="POST" action="<?php echo e(route('logout')); ?>"><?php echo csrf_field(); ?><button class="nav-item w-full">تسجيل الخروج</button></form>
+        <?php if(auth()->guard()->check()): ?><form method="POST" action="<?php echo e(route('logout')); ?>"><?php echo csrf_field(); ?><button class="nav-item w-full">تسجيل الخروج</button></form><?php else: ?><a href="<?php echo e(route('login')); ?>" class="nav-item">دخول</a><a href="<?php echo e(route('register')); ?>" class="nav-item">إنشاء حساب</a><?php endif; ?>
     </nav>
     <div class="stitch h-[22px]" style="background-size:22px"></div>
 </header>
-<?php /**PATH C:\Users\TOP\Downloads\souq-gaza\souq-gaza\resources\views/layouts/navigation.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\TOP\Downloads\gazamarket-update\resources\views/layouts/navigation.blade.php ENDPATH**/ ?>

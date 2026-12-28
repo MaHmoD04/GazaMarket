@@ -7,6 +7,7 @@
         ['admin.products.index', 'كل المنتجات', true, 0],
         ['admin.providers.index', 'عمال الديليفري', $me->hasPermission('delivery'), $me->hasPermission('delivery') ? \App\Models\DeliveryProvider::awaitingReview()->count() : 0],
         ['admin.ads.index', 'الإعلانات', $me->hasPermission('ads'), 0],
+        ['admin.users.index', 'المستخدمون', $me->isOwner(), 0],
         ['admin.admins.index', 'فريق الأدمن', $me->isOwner(), 0],
     ], fn ($link) => $link[2]);
 @endphp

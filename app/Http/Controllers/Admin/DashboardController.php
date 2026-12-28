@@ -35,6 +35,17 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        return view('admin.dashboard', compact('stats', 'latestPending', 'latestReports'));
+        // منتجات آخر 7 أيام ليوم بيوم
+        $added = Product::where('created_at', '>=', today()->subDays(6))->get(['created_at'])
+            ->countBy(fn ($p) => $p->created_at->format('Y-m-d'));
+        $week = collect(range(6, 0))->mapWithKeys(function ($back) use ($added) {
+            $day = today()->subDays($back);
+
+            return [$day->format('d/m') => $added[$day->format('Y-m-d')] ?? 0];
+        });
+        $categories = Product::with('category')->approved()->get(['id', 'category_id'])
+            ->countBy(fn ($p) => $p->category?->name ?? 'أخرى')->sortDesc()->take(6);
+
+        return view('admin.dashboard', compact('stats', 'latestPending', 'latestReports', 'week', 'categories'));
     }
 }

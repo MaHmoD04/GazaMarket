@@ -5,4 +5,4 @@
         <?php if($paginator->hasMorePages()): ?><a href="<?php echo e($paginator->nextPageUrl()); ?>" rel="next" class="btn">التالي</a><?php endif; ?>
     </nav>
 <?php endif; ?>
-<?php /**PATH C:\Users\TOP\Downloads\souq-gaza\souq-gaza\resources\views/components/pagination.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\TOP\Downloads\gazamarket-update\resources\views/components/pagination.blade.php ENDPATH**/ ?>

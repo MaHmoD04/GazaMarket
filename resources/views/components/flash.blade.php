@@ -51,3 +51,65 @@ document.addEventListener('submit', (e) => {
     box.showModal();
 });
 </script>
+<script>
+(() => {
+    let ctx;
+    const muted = () => { try { return localStorage.getItem('mute') === '1'; } catch { return false; } };
+    const audio = () => ctx ??= new AudioContext();
+    const tone = () => {
+        [880, 1175].forEach((hz, i) => {
+            const osc = audio().createOscillator(), gain = audio().createGain(), at = audio().currentTime + i * 0.13;
+            osc.frequency.value = hz;
+            gain.gain.setValueAtTime(0.12, at);
+            gain.gain.exponentialRampToValueAtTime(0.001, at + 0.18);
+            osc.connect(gain).connect(audio().destination);
+            osc.start(at);
+            osc.stop(at + 0.2);
+        });
+    };
+    // المتصفح قد يمنع الصوت قبل أول نقرة في الصفحة
+    const beep = () => {
+        if (muted()) return;
+        audio().resume();
+        setTimeout(() => audio().state === 'running' && tone(), 100);
+    };
+    document.addEventListener('pointerdown', () => audio().resume(), { once: true });
+    if (document.querySelector('.toast')) beep();
+
+    const toggle = document.querySelector('[data-mute]');
+    if (toggle) {
+        const label = () => toggle.textContent = muted() ? 'تشغيل صوت التنبيه' : 'كتم صوت التنبيه';
+        toggle.onclick = () => { try { localStorage.setItem('mute', muted() ? '0' : '1'); } catch {} label(); beep(); };
+        label();
+    }
+    @auth
+    let known = {{ auth()->user()->unreadNotifications()->count() }};
+    setInterval(async () => {
+        if (document.hidden) return;
+        try {
+            const res = await fetch(@js(route('notifications.poll', [], false)), { headers: { Accept: 'application/json' } });
+            if (!res.ok) return;
+            const { count, message } = await res.json();
+            if (count > known) {
+                const t = document.createElement('div');
+                t.className = 'toast';
+                t.setAttribute('role', 'status');
+                t.innerHTML = '<span class="toast-mark">🔔</span><p></p><button type="button" class="toast-x" aria-label="إغلاق">×</button>';
+                t.querySelector('p').textContent = message;
+                t.querySelector('button').onclick = () => t.remove();
+                document.querySelector('.toasts').append(t);
+                setTimeout(() => t.remove(), 8000);
+                beep();
+            }
+            known = count;
+            const bell = document.querySelector('[aria-label="الإشعارات"]');
+            let badge = bell?.querySelector('.count');
+            if (bell && count) {
+                if (!badge) { badge = document.createElement('span'); badge.className = 'count'; bell.append(badge); }
+                badge.textContent = count;
+            }
+        } catch {}
+    }, 15000);
+    @endauth
+})();
+</script>

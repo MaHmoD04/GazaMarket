@@ -63,4 +63,4 @@ $width = match ($width) {
         </div>
     </div>
 </div>
-<?php /**PATH C:\Users\TOP\Downloads\souq-gaza\souq-gaza\resources\views/components/dropdown.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\TOP\Downloads\gazamarket-update\resources\views/components/dropdown.blade.php ENDPATH**/ ?>

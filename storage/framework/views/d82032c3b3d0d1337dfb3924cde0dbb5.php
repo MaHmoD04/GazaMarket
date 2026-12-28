@@ -44,26 +44,6 @@
     </section>
 
     <div class="wrap py-8">
-        <?php if (isset($component)) { $__componentOriginal5168fdb0c14fd91c6598264bc4be63f2 = $component; } ?>
-<?php if (isset($attributes)) { $__attributesOriginal5168fdb0c14fd91c6598264bc4be63f2 = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.flash','data' => []] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
-<?php $component->withName('flash'); ?>
-<?php if ($component->shouldRender()): ?>
-<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
-<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
-<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
-<?php endif; ?>
-<?php $component->withAttributes([]); ?>
-<?php echo $__env->renderComponent(); ?>
-<?php endif; ?>
-<?php if (isset($__attributesOriginal5168fdb0c14fd91c6598264bc4be63f2)): ?>
-<?php $attributes = $__attributesOriginal5168fdb0c14fd91c6598264bc4be63f2; ?>
-<?php unset($__attributesOriginal5168fdb0c14fd91c6598264bc4be63f2); ?>
-<?php endif; ?>
-<?php if (isset($__componentOriginal5168fdb0c14fd91c6598264bc4be63f2)): ?>
-<?php $component = $__componentOriginal5168fdb0c14fd91c6598264bc4be63f2; ?>
-<?php unset($__componentOriginal5168fdb0c14fd91c6598264bc4be63f2); ?>
-<?php endif; ?>
         <?php if (isset($component)) { $__componentOriginalcea9a310d2619ccd47b3237550ffcdb1 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalcea9a310d2619ccd47b3237550ffcdb1 = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.ads','data' => ['placement' => 'home_top']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -172,4 +152,4 @@
 <?php $component = $__componentOriginal9ac128a9029c0e4701924bd2d73d7f54; ?>
 <?php unset($__componentOriginal9ac128a9029c0e4701924bd2d73d7f54); ?>
 <?php endif; ?>
-<?php /**PATH C:\Users\TOP\Downloads\souq-gaza\souq-gaza\resources\views/home.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\TOP\Downloads\gazamarket-update\resources\views/home.blade.php ENDPATH**/ ?>
