@@ -61,6 +61,6 @@ class RegisteredUserController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect($to)->with('success', 'أهلًا بك في سوق غزة، تم إنشاء حسابك.');
+        return redirect()->intended($to)->with('success', 'أهلًا بك في سوق غزة، تم إنشاء حسابك.');
     }
 }

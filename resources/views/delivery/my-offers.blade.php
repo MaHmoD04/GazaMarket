@@ -1,6 +1,5 @@
 <x-app-layout title="عروضي">
     <div class="wrap max-w-5xl py-6 sm:py-8">
-        <x-flash />
         <x-page-title title="عروضي للبائعين" text="العروض التي قدّمتها من صفحات المنتجات." />
         @if ($offers->isEmpty())
             <div class="empty">لم تقدّم عروضًا بعد. <a href="{{ route('products.index') }}" class="text-link">تصفح المنتجات</a></div>

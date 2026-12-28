@@ -22,13 +22,10 @@ if (document.querySelector('[data-countdown]')) {
     setInterval(tick, 1000);
 }
 
-// تأكيد قبل الحذف والإلغاء، ومنع الإرسال مرتين
+// منع الإرسال مرتين
 document.addEventListener('submit', (event) => {
     const form = event.target;
-    if (form.dataset.confirm && !window.confirm(form.dataset.confirm)) {
-        event.preventDefault();
-        return;
-    }
+    if (event.defaultPrevented) return;
     if (form.method === 'post') {
         setTimeout(() => form.querySelectorAll('button:not([type=button])').forEach((b) => (b.disabled = true)));
     }

@@ -1,6 +1,5 @@
 <x-app-layout title="طلبات التوصيل">
     <div class="wrap max-w-5xl py-6 sm:py-8">
-        <x-flash />
         <x-page-title title="طلبات التوصيل" text="الطلبات التي اختارك فيها المشترون." />
 
         @if ($provider->state() === 'pending')

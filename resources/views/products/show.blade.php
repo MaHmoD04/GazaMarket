@@ -1,19 +1,17 @@
 @php
     $me = auth()->user();
-    $mine = $product->user_id === $me->id;
+    $mine = $me && $product->user_id === $me->id;
     $auction = $product->isAuction() ? $product->auction : null;
 @endphp
 <x-app-layout :title="$product->title">
     <div class="wrap py-6 sm:py-8">
-        <x-flash />
-        @if ($errors->any())<div role="alert" class="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 font-bold text-red-800">{{ $errors->first() }}</div>@endif
 
         @unless ($product->isApproved())
             <div class="mb-5 flex flex-wrap items-center gap-3 rounded-xl border border-line bg-white px-4 py-3">
                 <span class="badge badge-{{ $product->status }}">{{ \App\Models\Product::STATUSES[$product->status] ?? $product->status }}</span>
                 @if ($product->status === 'pending')<span>المنتج غير معروض للناس حتى توافق عليه الإدارة.</span>@endif
                 @if ($product->status === 'rejected' && $product->rejection_reason)<span>سبب الرفض: {{ $product->rejection_reason }}</span>@endif
-                @if ($product->status !== 'sold' && $me->hasPermission('approve'))
+                @if ($product->status !== 'sold' && $me?->hasPermission('approve'))
                     <form method="POST" action="{{ route('admin.products.approve', $product) }}">@csrf<button class="btn-primary">قبول المنتج</button></form>
                     @if ($product->status === 'pending')<x-reject-form :action="route('admin.products.reject', $product)" />@endif
                 @endif
@@ -50,10 +48,14 @@
                         <dt class="text-muted">المشاهدات</dt><dd class="font-medium">{{ $product->views_count }}</dd>
                     </dl>
                     <div class="mt-5 flex flex-wrap gap-2">
-                        @if ($product->contact_phone && ! $mine)<a href="tel:{{ $product->contact_phone }}" class="btn-primary flex-1"><x-icon name="phone" class="h-4 w-4" />اتصل بالبائع <span dir="ltr">{{ $product->contact_phone }}</span></a>@endif
-                        @if ($product->canBeDeliveredTo($me))<a href="{{ route('delivery.request', $product) }}" class="btn-accent flex-1"><x-icon name="truck" class="h-4 w-4" />اطلب توصيل</a>@endif
-                        @if ($mine || $me->hasPermission('delete'))
-                            <form method="POST" action="{{ route('products.destroy', $product) }}" data-confirm="حذف «{{ $product->title }}» نهائيًا؟ لا يمكن التراجع." class="flex-1">@csrf @method('DELETE')<button class="btn-danger w-full">حذف المنتج</button></form>
+                        @guest<a href="{{ route('products.join', $product) }}" class="btn-primary flex-1"><x-icon name="phone" class="h-4 w-4" />سجّل الدخول للتواصل مع البائع</a>@endguest
+                        @if ($me && $product->contact_phone && ! $mine)
+                            @if (session('revealed') === $product->id)<a href="tel:{{ $product->contact_phone }}" class="btn-primary flex-1"><x-icon name="phone" class="h-4 w-4" />اتصل بالبائع <span dir="ltr">{{ $product->contact_phone }}</span></a>
+                            @else<form method="POST" action="{{ route('products.contact', $product) }}" class="flex-1">@csrf<button class="btn-primary w-full"><x-icon name="phone" class="h-4 w-4" />أظهر رقم البائع</button></form>@endif
+                        @endif
+                        @if ($me && $product->canBeDeliveredTo($me))<a href="{{ route('delivery.request', $product) }}" class="btn-accent flex-1"><x-icon name="truck" class="h-4 w-4" />اطلب توصيل</a>@endif
+                        @if ($mine || $me?->hasPermission('delete'))
+                            <form method="POST" action="{{ route('products.destroy', $product) }}" data-confirm="حذف «{{ $product->title }}» نهائيًا؟ لا يمكن التراجع." class="flex-1">@csrf @method('DELETE')@unless($mine)<input name="reason" required maxlength="300" placeholder="سبب الحذف" aria-label="سبب الحذف" class="input mb-2">@endunless<button class="btn-danger w-full">حذف المنتج</button></form>
                         @endif
                     </div>
                 </section>
@@ -68,9 +70,10 @@
                             @else<span class="badge badge-pending">يبدأ بعد الموافقة</span>@endif
                         </div>
                         <p class="mt-1 text-sm text-muted">أقل زيادة {{ number_format($auction->min_increment, 0) }} ₪ @if ($auction->isActive())، ينتهي {{ $auction->end_time->timezone('Asia/Gaza')->format('Y-m-d H:i') }}@endif</p>
-                        @if ($auction->winner_id === $me->id)<p class="mt-3 rounded-lg bg-brand-soft px-3 py-2 font-bold text-brand">مبروك، أنت الفائز. تواصل مع البائع لإتمام الشراء.</p>@endif
+                        @if ($me && $auction->winner_id === $me->id)<p class="mt-3 rounded-lg bg-brand-soft px-3 py-2 font-bold text-brand">مبروك، أنت الفائز. تواصل مع البائع لإتمام الشراء.</p>@endif
 
-                        @if ($auction->isActive() && ! $mine)
+                        @guest @if ($auction->isActive())<a href="{{ route('products.join', $product) }}" class="btn-accent mt-4 w-full">سجّل الدخول لتزايد</a>@endif @endguest
+                        @if ($me && $auction->isActive() && ! $mine)
                             <form method="POST" action="{{ route('auctions.bid', $auction) }}" class="mt-4 flex gap-2">
                                 @csrf
                                 <input type="number" name="amount" step="0.01" min="{{ $auction->minimumBid() }}" value="{{ $auction->minimumBid() }}" aria-label="مبلغ المزايدة" required class="input min-w-0">
@@ -87,7 +90,7 @@
                             <form method="POST" action="{{ route('auctions.close-early', $auction) }}" data-confirm="إنهاء المزاد الآن؟" class="mt-4">@csrf<button class="btn-primary w-full">{{ $auction->bids->isEmpty() ? 'إنهاء المزاد' : 'إنهاء المزاد وقبول أعلى مزايدة' }}</button></form>
                         @endif
 
-                        @if ($auction->bids->isNotEmpty())
+                        @if ($me && $auction->bids->isNotEmpty())
                             <h3 class="mt-5">أعلى المزايدات</h3>
                             <ol class="rows mt-1">
                                 @foreach ($auction->bids->take(5) as $bid)
@@ -107,7 +110,7 @@
                     </section>
                 @endif
 
-                @if ($me->isDelivery() && $me->deliveryProvider?->is_verified && $product->isApproved())
+                @if ($me?->isDelivery() && $me->deliveryProvider?->is_verified && $product->isApproved())
                     <form method="POST" action="{{ route('delivery.offers.store', $product) }}" class="card-pad grid gap-4 sm:grid-cols-2">
                         @csrf
                         <h2 class="sm:col-span-2">قدّم عرض توصيل للبائع</h2>

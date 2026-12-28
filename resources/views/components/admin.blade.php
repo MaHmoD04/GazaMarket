@@ -18,7 +18,6 @@
             @endforeach
         </nav>
         <div class="min-w-0">
-            <x-flash />
             <x-page-title :title="$title" :text="$text" />
             {{ $slot }}
         </div>

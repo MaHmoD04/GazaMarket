@@ -12,5 +12,6 @@
     <footer class="mt-10 border-t border-line bg-white">
         <p class="wrap py-6 text-sm text-muted">الدفع والاستلام يتمان مباشرة بين البائع والمشتري. عاين المنتج قبل أن تدفع.</p>
     </footer>
+    <x-flash />
 </body>
 </html>

@@ -32,16 +32,16 @@ class AuthenticatedSessionController extends Controller
 
         // الديلفري -> عروضه
         if ($user->role === 'delivery') {
-            return redirect()->intended(route('delivery.jobs'));
+            return redirect()->intended(route('delivery.jobs'))->with('success', 'تم تسجيل الدخول بنجاح');
         }
 
         // الأدمن -> لوحة الأدمن
         if ($user->role === 'admin') {
-            return redirect()->intended(route('admin.dashboard'));
+            return redirect()->intended(route('admin.dashboard'))->with('success', 'تم تسجيل الدخول بنجاح');
         }
 
         // باقي المستخدمين -> الرئيسية
-        return redirect()->intended(route('home'));
+        return redirect()->intended(route('home'))->with('success', 'تم تسجيل الدخول بنجاح');
     }
 
     /**
@@ -55,6 +55,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route('home')->with('success', 'تم تسجيل الخروج');
     }
 }

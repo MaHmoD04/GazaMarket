@@ -35,6 +35,7 @@ class AuctionController extends Controller
 
         try {
             $auction->placeBid(Auth::user(), $amount);
+            $auction->product->user->notify(new \App\Notifications\MarketAlert(Auth::user()->name.' زايد بمبلغ '.number_format($amount, 2)." ₪ على «{$auction->product->title}»", route('products.show', $auction->product)));
             return back()->with('success', 'تمت المزايدة بنجاح. السعر الحالي: ' . number_format($amount, 2) . ' ₪');
         } catch (\DomainException $e) {
             return back()->with('error', $e->getMessage());

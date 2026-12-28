@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\Category;
 use App\Models\Auction;
+use App\Notifications\MarketAlert;
+use Illuminate\Support\Facades\Cache;
 use App\Support\AccountRules;
 use App\Support\Cities;
 use App\Support\PublicImage;
@@ -75,16 +77,16 @@ class ProductController extends Controller
         $user = Auth::user();
 
         // قبل موافقة الإدارة لا يراه إلا صاحبه والأدمن، والمباع يراه الفائز أيضًا
-        abort_unless($product->isApproved() || $product->user_id === $user->id || $user->isAdmin() || $product->isWonBy($user), 404);
+        abort_unless($product->isApproved() || ($user && ($product->user_id === $user->id || $user->isAdmin() || $product->isWonBy($user))), 404);
 
-        if ($product->user_id !== $user->id) {
+        if ($product->user_id !== $user?->id) {
             $product->incrementViews();
         }
         $product->load(['images', 'category', 'user', 'auction', 'deliveryOffers.deliveryProvider.user']);
 
         // آخر المزايدات فقط: المزاد النشط قد يكون عليه آلاف المزايدات
         $product->auction?->setRelation('bids', $product->auction->bids()->with('user')->limit(5)->get());
-        $myBid = $product->auction?->bids()->where('user_id', $user->id)->first();
+        $myBid = $user ? $product->auction?->bids()->where('user_id', $user->id)->first() : null;
 
         return view('products.show', compact('product', 'myBid'));
     }
@@ -157,9 +159,27 @@ class ProductController extends Controller
         $user = Auth::user();
         $mine = $product->user_id === $user->id;
         abort_unless($mine || $user->hasPermission('delete'), 403);
+        // الأدمن يذكر السبب حتى يعرفه صاحب المنتج
+        $reason = $mine ? null : request()->validate(['reason' => 'required|string|max:300'], ['reason.required' => 'اكتب سبب الحذف.'])['reason'];
+        $owner = $product->user;
         $product->remove();
+        if (! $mine) {
+            $owner->notify(new MarketAlert("حذفت الإدارة منتجك «{$product->title}». السبب: {$reason}"));
+        }
 
         return redirect()->route($mine ? 'products.my' : 'admin.products.index')->with('success', 'تم حذف المنتج.');
+    }
+
+    /** إظهار رقم البائع، مع إشعاره مرة واحدة يوميًا لكل مهتم */
+    public function contact(Product $product)
+    {
+        $user = Auth::user();
+        abort_unless(($product->isApproved() || $product->isWonBy($user)) && $product->user_id !== $user->id, 404);
+        if (Cache::add("contact:{$user->id}:{$product->id}", true, now()->addDay())) {
+            $product->user->notify(new MarketAlert("{$user->name} طلب رقمك للتواصل بخصوص «{$product->title}»".($user->phone ? "، ورقمه {$user->phone}" : ''), route('products.show', $product)));
+        }
+
+        return back()->with('revealed', $product->id);
     }
 
     public function myProducts()

@@ -1,6 +1,5 @@
 <x-app-layout title="طلبات التوصيل">
     <div class="wrap max-w-5xl py-6 sm:py-8">
-        <x-flash />
         <x-page-title title="طلبات التوصيل" text="الطلبات التي أرسلتها إلى عمال الديليفري." />
         @if ($requests->isEmpty())
             <div class="empty">لا توجد طلبات. افتح أي منتج واضغط «اطلب توصيل».</div>

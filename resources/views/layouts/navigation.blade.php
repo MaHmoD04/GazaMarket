@@ -1,26 +1,28 @@
 @php
     $me = auth()->user();
-    $id = $me->id;
-    $delivery = $me->isDelivery();
+    $id = $me?->id;
+    $delivery = (bool) $me?->isDelivery();
     $newJobs = $delivery ? ($me->deliveryProvider?->requests()->where('provider_seen', false)->count() ?? 0) : 0;
-    $newOffers = $delivery ? 0 : \App\Models\DeliveryOffer::whereHas('product', fn ($q) => $q->where('user_id', $id))->where('seller_seen', false)->where('status', 'pending')->count();
-    $newBids = $delivery ? 0 : \App\Models\Bid::whereHas('auction.product', fn ($q) => $q->where('user_id', $id))->where('seller_seen', false)->count();
+    $newOffers = (! $me || $delivery) ? 0 : \App\Models\DeliveryOffer::whereHas('product', fn ($q) => $q->where('user_id', $id))->where('seller_seen', false)->where('status', 'pending')->count();
+    $newBids = (! $me || $delivery) ? 0 : \App\Models\Bid::whereHas('auction.product', fn ($q) => $q->where('user_id', $id))->where('seller_seen', false)->count();
     $main = [['home', 'الرئيسية', 0], ['products.index', 'المنتجات', 0], ['auctions.index', 'المزادات', 0]];
     if ($delivery) {
         $main[] = ['delivery.jobs', 'طلبات التوصيل', $newJobs];
         $main[] = ['delivery.my', 'عروضي', 0];
     }
-    if ($me->isAdmin()) {
+    if ($me?->isAdmin()) {
         $main[] = ['admin.dashboard', 'لوحة الأدمن', 0];
     }
-    $account = $delivery ? [] : [
+    $account = (! $me || $delivery) ? [] : [
         ['products.my', 'منتجاتي', 0],
         ['auctions.my-bids', 'مزايداتي', 0],
         ['auctions.seller-bids', 'المزايدات على منتجاتي', $newBids],
         ['delivery.requests', 'طلبات التوصيل', 0],
         ['delivery.seller-offers', 'عروض التوصيل على منتجاتي', $newOffers],
     ];
-    $account[] = ['profile.edit', 'الملف الشخصي', 0];
+    if ($me) {
+        $account[] = ['profile.edit', 'الملف الشخصي', 0];
+    }
 @endphp
 {{-- شريط التواصل للإعلانات --}}
 @php $adsPhone = \App\Models\Setting::adsPhone(); @endphp
@@ -41,6 +43,9 @@
             @unless ($delivery)
                 <a href="{{ route('products.create') }}" class="btn-accent"><x-icon name="plus" class="h-4 w-4" />أضف منتجًا</a>
             @endunless
+            @auth @php $unread = $me->unreadNotifications()->count(); @endphp<a href="{{ route('notifications') }}" class="nav-item relative" aria-label="الإشعارات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4l2-1zM10 21h4"/></svg>@if($unread)<span class="count">{{ $unread }}</span>@endif</a>@endauth
+            @guest<a href="{{ route('login') }}" class="nav-item hidden border border-white/25 sm:flex"><x-icon name="user" class="h-4 w-4" />دخول</a>@endguest
+            @auth
             <div class="hidden lg:block">
                 <x-dropdown width="w-64">
                     <x-slot name="trigger">
@@ -54,6 +59,7 @@
                     </x-slot>
                 </x-dropdown>
             </div>
+            @endauth
             <button type="button" @click="open = !open" :aria-expanded="open" aria-label="القائمة" class="relative rounded-lg p-2 hover:bg-white/10 lg:hidden"><x-icon name="menu" class="h-6 w-6" />@if($newBids + $newOffers + $newJobs)<span class="absolute left-1 top-1 h-2.5 w-2.5 rounded-full bg-accent ring-2 ring-white"></span>@endif</button>
         </div>
     </div>
@@ -61,7 +67,7 @@
         @foreach ([...$main, ...$account] as [$route, $label, $count])
             <a href="{{ route($route) }}" class="nav-item" @if(request()->routeIs($route)) aria-current="page" @endif>{{ $label }} @if($count)<span class="count">{{ $count }}</span>@endif</a>
         @endforeach
-        <form method="POST" action="{{ route('logout') }}">@csrf<button class="nav-item w-full">تسجيل الخروج</button></form>
+        @auth<form method="POST" action="{{ route('logout') }}">@csrf<button class="nav-item w-full">تسجيل الخروج</button></form>@else<a href="{{ route('login') }}" class="nav-item">دخول</a><a href="{{ route('register') }}" class="nav-item">إنشاء حساب</a>@endauth
     </nav>
     <div class="stitch h-[22px]" style="background-size:22px"></div>
 </header>

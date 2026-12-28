@@ -4,6 +4,8 @@
 
     @if (session('status'))<div role="status" class="mt-5 rounded-xl border border-brand-line bg-brand-soft px-4 py-3 font-bold text-brand">{{ session('status') }}</div>@endif
 
+    <x-google-button />
+
     <form method="POST" action="{{ route('login') }}" class="mt-6 space-y-5">
         @csrf
         <x-field name="login" label="اسم المستخدم أو البريد الإلكتروني" dir="ltr" class="text-right" required autofocus autocomplete="username" />

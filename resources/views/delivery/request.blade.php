@@ -1,6 +1,5 @@
 <x-app-layout title="طلب توصيل">
     <div class="wrap max-w-5xl py-6 sm:py-8">
-        <x-flash />
         <x-page-title title="اختر الديليفري" :text="'لتوصيل: '.$product->title" />
         @if ($providers->isEmpty())
             <div class="empty">لا يوجد ديليفري متاح الآن. جرّب لاحقًا أو <a href="{{ route('products.show', $product) }}" class="text-link">تواصل مع البائع</a>.</div>

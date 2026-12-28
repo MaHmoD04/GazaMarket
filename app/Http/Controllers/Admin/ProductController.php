@@ -24,6 +24,7 @@ class ProductController extends Controller
             return back()->with('error', 'هذا المنتج ليس بانتظار الموافقة.');
         }
         $product->approve();
+        $product->user->notify(new \App\Notifications\MarketAlert("قبلت الإدارة منتجك «{$product->title}»", route('products.show', $product)));
 
         return back()->with('success', 'تمت الموافقة على المنتج بنجاح.');
     }
@@ -41,6 +42,8 @@ class ProductController extends Controller
             'status' => 'rejected',
             'rejection_reason' => $request->rejection_reason,
         ]);
+
+        $product->user->notify(new \App\Notifications\MarketAlert("رفضت الإدارة منتجك «{$product->title}». السبب: {$request->rejection_reason}", route('products.show', $product)));
 
         return back()->with('success', 'تم رفض المنتج.');
     }

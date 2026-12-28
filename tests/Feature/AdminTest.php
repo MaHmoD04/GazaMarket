@@ -108,6 +108,7 @@ class AdminTest extends TestCase
         $this->assertFalse($new->isOwner());
 
         $this->delete("/admin/admins/{$owner->id}")->assertForbidden();
+        $this->flushSession();
         $this->actingAs($new)->post('/admin/admins/promote', ['login' => 'helper', 'permissions' => ['ads']])->assertForbidden();
     }
 

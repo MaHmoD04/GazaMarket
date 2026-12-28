@@ -48,6 +48,8 @@ class DeliveryRequestController extends Controller
             'price' => $provider->delivery_price,
         ]);
 
+        $product->user->notify(new \App\Notifications\MarketAlert(Auth::user()->name." يريد شراء «{$product->title}» وطلب توصيلًا", route('products.show', $product)));
+
         return redirect()->route('delivery.requests')->with('success', 'وصل طلبك إلى الديليفري، وسيظهر رده هنا.');
     }
 

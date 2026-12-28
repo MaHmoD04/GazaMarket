@@ -1,6 +1,5 @@
 <x-app-layout title="المزايدات على منتجاتي">
     <div class="wrap max-w-5xl py-6 sm:py-8">
-        <x-flash />
         <x-page-title title="المزايدات على منتجاتي" />
         @if ($bids->isEmpty())
             <div class="empty">لا توجد مزايدات على منتجاتك بعد.</div>

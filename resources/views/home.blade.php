@@ -16,7 +16,6 @@
     </section>
 
     <div class="wrap py-8">
-        <x-flash />
         <x-ads placement="home_top" />
 
         <section class="mb-10">

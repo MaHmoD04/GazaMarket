@@ -16,7 +16,7 @@
                         <p class="text-sm text-muted">{{ $product->user->name }}، {{ number_format($product->price, 0) }} ₪</p>
                     </div>
                     @if (auth()->user()->hasPermission('delete'))
-                        <form method="POST" action="{{ route('products.destroy', $product) }}" data-confirm="حذف «{{ $product->title }}» من الموقع نهائيًا؟">@csrf @method('DELETE')<button class="btn-danger">حذف</button></form>
+                        <form method="POST" action="{{ route('products.destroy', $product) }}" class="flex items-center gap-2" data-confirm="حذف «{{ $product->title }}» من الموقع نهائيًا؟">@csrf @method('DELETE')@if($product->user_id !== auth()->id())<input name="reason" required maxlength="300" placeholder="سبب الحذف" aria-label="سبب الحذف" class="input ml-2 w-44">@endif<button class="btn-danger">حذف</button></form>
                     @endif
                 </li>
             @endforeach

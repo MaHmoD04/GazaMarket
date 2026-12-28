@@ -1,6 +1,5 @@
 <x-app-layout title="مزايداتي">
     <div class="wrap max-w-5xl py-6 sm:py-8">
-        <x-flash />
         <x-page-title title="مزايداتي" text="يمكنك إلغاء مزايدتك ما دام المزاد مفتوحًا." />
         @if ($auctions->isEmpty())
             <div class="empty">لم تزايد على أي منتج بعد. <a href="{{ route('auctions.index') }}" class="text-link">تصفح المزادات</a></div>

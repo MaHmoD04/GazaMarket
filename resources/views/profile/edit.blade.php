@@ -1,7 +1,6 @@
 <x-app-layout title="الملف الشخصي">
     <div class="wrap max-w-3xl space-y-6 py-6 sm:py-8">
         <h1>الملف الشخصي</h1>
-        @if (session('status'))<div role="status" class="rounded-xl border border-brand-line bg-brand-soft px-4 py-3 font-bold text-brand">{{ session('status') === 'password-updated' ? 'تم تغيير كلمة السر.' : 'تم حفظ بياناتك.' }}</div>@endif
 
         <form method="POST" action="{{ route('profile.update') }}" class="card-pad grid gap-5 sm:grid-cols-2">
             @csrf @method('PATCH')

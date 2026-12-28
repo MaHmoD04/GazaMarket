@@ -1,6 +1,5 @@
 <x-app-layout title="منتجاتي">
     <div class="wrap max-w-5xl py-6 sm:py-8">
-        <x-flash />
         <x-page-title title="منتجاتي"><a href="{{ route('products.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" />أضف منتجًا</a></x-page-title>
         @if ($products->isEmpty())
             <div class="empty">لم تضف أي منتج بعد.</div>

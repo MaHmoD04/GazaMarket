@@ -1,6 +1,5 @@
 <x-app-layout title="المنتجات">
     <div class="wrap py-6 sm:py-8">
-        <x-flash />
         <x-page-title title="المنتجات" :text="'عدد النتائج: '.$products->total()" />
         <x-ads placement="products_top" />
 

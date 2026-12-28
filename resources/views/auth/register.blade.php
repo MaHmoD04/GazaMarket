@@ -5,6 +5,7 @@
         <span aria-current="page" class="btn-primary min-h-[52px] cursor-default"><x-icon name="bag" />بائع أو مشترٍ</span>
         <a href="{{ route('register.delivery') }}" class="btn min-h-[52px]"><x-icon name="truck" />ديليفري</a>
     </nav>
+    <x-google-button />
     <form method="POST" action="{{ route('register') }}" class="mt-6 grid gap-5 sm:grid-cols-2">
         @csrf
         @include('auth.account-fields')

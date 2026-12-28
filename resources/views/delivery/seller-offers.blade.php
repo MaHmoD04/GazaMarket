@@ -1,6 +1,5 @@
 <x-app-layout title="عروض التوصيل">
     <div class="wrap max-w-5xl py-6 sm:py-8">
-        <x-flash />
         <x-page-title title="عروض التوصيل على منتجاتي" text="عروض قدّمها عمال الديليفري لتوصيل منتجاتك." />
         @if ($offers->isEmpty())
             <div class="empty">لا توجد عروض توصيل على منتجاتك بعد.</div>

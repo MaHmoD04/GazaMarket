@@ -13,25 +13,33 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-// الموقع كله لأصحاب الحسابات. الزائر يرى صفحات الدخول والتسجيل فقط (routes/auth.php)
+// البيع والشراء والحساب تحتاج تسجيل دخول
 Route::middleware('auth')->group(function () {
-    Route::get('/', [HomeController::class, 'index'])->name('home');
     Route::redirect('/dashboard', '/')->name('dashboard');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    // يدخل الزائر من هنا ليعود إلى المنتج بعد تسجيل الدخول
+    Route::get('/products/{product:slug}/join', fn (\App\Models\Product $product) => redirect()->route('products.show', $product))->name('products.join');
+
+    // الإشعارات: فتح الصفحة يعلّمها مقروءة
+    Route::get('/notifications', function (\Illuminate\Http\Request $request) {
+        $items = $request->user()->notifications()->paginate(20);
+        $request->user()->unreadNotifications()->update(['read_at' => now()]);
+
+        return view('notifications', compact('items'));
+    })->name('notifications');
+    Route::post('/products/{product}/contact', [ProductController::class, 'contact'])->middleware('throttle:10,1')->name('products.contact');
+
     // المنتجات
-    Route::get('/products', [ProductController::class, 'index'])->name('products.index');
     Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
     Route::post('/products', [ProductController::class, 'store'])->name('products.store');
     Route::get('/my-products', [ProductController::class, 'myProducts'])->name('products.my');
-    Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
     Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
 
     // المزادات
-    Route::get('/auctions', [AuctionController::class, 'index'])->name('auctions.index');
     Route::get('/my-bids', [AuctionController::class, 'myBids'])->name('auctions.my-bids');
     Route::get('/seller-bids', [AuctionController::class, 'sellerBids'])->name('auctions.seller-bids');
     Route::post('/auctions/{auction}/bid', [AuctionController::class, 'bid'])->name('auctions.bid');
@@ -92,5 +100,11 @@ Route::middleware('auth')->group(function () {
         });
     });
 });
+
+// التصفح متاح للجميع. بعد مجموعة auth حتى لا يلتقط {slug} المسار /products/create
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
+Route::get('/auctions', [AuctionController::class, 'index'])->name('auctions.index');
 
 require __DIR__.'/auth.php';

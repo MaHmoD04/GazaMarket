@@ -19,7 +19,7 @@ class AccountsTest extends TestCase
 
     public function test_every_page_needs_login(): void
     {
-        foreach (['/', '/products', '/auctions', '/my-products', '/my-bids', '/seller-bids', '/my-delivery-requests', '/delivery/jobs', '/admin', '/admin/ads'] as $url) {
+        foreach (['/products/create', '/my-products', '/my-bids', '/seller-bids', '/my-delivery-requests', '/delivery/jobs', '/admin', '/admin/ads'] as $url) {
             $this->get($url)->assertRedirect(route('login'));
         }
         foreach (['/login', '/register', '/register/delivery', '/forgot-password', '/forgot-password?type=username'] as $url) {
